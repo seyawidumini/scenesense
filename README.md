@@ -8,12 +8,14 @@ SceneSense investigates whether enforcing character knowledge boundaries at the 
 **Core Principle**: The LLM is a voice, not the brain. Authored claims and world truth live in JSON and SQLite; the engine decides what may be disclosed; the LLM only phrases it.
 
 ## Status
-**Milestone 1: Mystery World Design and Validation (Case 001) Complete**
+**Milestone 2: Stateful Mystery Engine Complete**
 
-- Authoritative world truth, characters, timeline, scenes, evidence, and solution for Case 001 ("The Midnight Letter").
-- Pydantic schema validation and deterministic `CaseValidator`.
-- `KnowledgeBoundaryService` enforcing data-layer knowledge isolation and player evidence unlocking.
-- Complete pytest suite covering 18 positive and negative test cases.
+- Persistent SQLite investigation sessions tracking player state, scene location, and discovered evidence.
+- Deterministic investigation state machine (`CREATED` -> `INVESTIGATING` -> `ACCUSATION_SUBMITTED` -> `COMPLETED`).
+- Evidence discovery engine enforcing prerequisite graphs and preventing clue-guessing.
+- Safe character memory projections and mock interview interrogations.
+- Player REST API (`/case`, `/sessions`, `/investigate`, `/interview`, `/accuse`).
+- Full test suite with 27 unit, integration, and security tests passing.
 
 ## Setup & Running Tests (Windows PowerShell)
 

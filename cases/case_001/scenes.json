@@ -8,7 +8,7 @@
     "participants": ["mira", "hana"],
     "narrative_description": "At 23:55, Hana Chen returns to her post and discovers the manager's office door unlocked and the wall safe open. Mira arrives moments later, crying foul over the missing family letter and demanding the police be withheld until an internal search is conducted.",
     "associated_event_ids": ["evt_08"],
-    "available_evidence_ids": ["ev_safe_status", "ev_reception_log"],
+    "available_evidence_ids": ["ev_safe_status", "ev_reception_log", "ev_pantry_tea_receipt"],
     "knowledge_changes": [
       "Player learns the 1928 letter has gone missing from the manager's safe.",
       "Hana officially reports the safe was found open at 23:55."
@@ -95,7 +95,7 @@
     "participants": ["hana"],
     "narrative_description": "Confronted with the tea logbook from the pantry, Hana finally breaks her silence and confesses that while stepping back from the pantry at 23:28, she saw Mira slipping out of the office corridor carrying her blue velvet folio toward the clock.",
     "associated_event_ids": ["evt_07"],
-    "available_evidence_ids": ["ev_hana_true_statement", "ev_pantry_tea_receipt"],
+    "available_evidence_ids": ["ev_pantry_tea_receipt", "ev_hana_true_statement"],
     "knowledge_changes": [
       "Hana confirms visual sighting of Mira holding the folio at 23:28."
     ]

@@ -61,3 +61,25 @@
 - **Uvicorn Worker RSS while Serving**: 52.49 MB
 - **Total Uvicorn Process Tree RSS**: 56.59 MB
 - **Lifecycle**: Started uvicorn server process, served one GET /health request (200 OK), then stopped process cleanly.
+
+## Measurement Run: 2026-11-18T06:36:24.865294+00:00
+
+- **Open Applications / Note**: Milestone 2 completed - Persistent SQLite sessions, Coordinator, Interviewer, Endpoints, 27 tests
+
+### System Memory (at start)
+- **Total System RAM**: 7835.82 MB (7.65 GB)
+- **Available System RAM at Start**: 652.02 MB (0.64 GB)
+- **RAM Usage at Start**: 91.7%
+
+### Process RSS (Import Stages)
+| Stage | Process RSS (MB) | Delta from Start (MB) |
+|---|---|---|
+| Process Start (baseline) | 26.22 | 0.00 |
+| After `import sqlite3` | 26.46 | +0.25 |
+| After `import pydantic` | 29.57 | +3.35 |
+| After `import fastapi` | 44.17 | +17.95 |
+
+### Uvicorn Server RSS (GET /health)
+- **Uvicorn Worker RSS while Serving**: 54.12 MB
+- **Total Uvicorn Process Tree RSS**: 58.23 MB
+- **Lifecycle**: Started uvicorn server process, served one GET /health request (200 OK), then stopped process cleanly.
