@@ -33,14 +33,25 @@ def measure_uvicorn_process_rss(port: int = 8000) -> dict[str, float]:
     proc = subprocess.Popen(cmd)
     parent_ps = psutil.Process(proc.pid)
 
-    # Wait briefly for server startup
-    time.sleep(1.2)
+    # Wait for server startup with retry loop
+    url = f"http://127.0.0.1:{port}/health"
+    response_obj = None
+    for _ in range(30):
+        time.sleep(0.2)
+        try:
+            response_obj = urllib.request.urlopen(url, timeout=1.0)
+            break
+        except (urllib.error.URLError, ConnectionRefusedError):
+            continue
+
+    if response_obj is None:
+        raise RuntimeError("Uvicorn server failed to respond within timeout.")
+
     worker_rss_mb = 0.0
     total_rss_mb = 0.0
 
     try:
-        url = f"http://127.0.0.1:{port}/health"
-        with urllib.request.urlopen(url) as response:
+        with response_obj as response:
             if response.status != 200:
                 raise RuntimeError(f"Unexpected status code: {response.status}")
 

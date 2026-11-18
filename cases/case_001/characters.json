@@ -1,0 +1,62 @@
+[
+  {
+    "character_id": "mira",
+    "name": "Mira Blackwood",
+    "role": "Hotel Owner's Daughter",
+    "background": "Daughter of Arthur Blackwood, current proprietor of the Blackwood Hotel. Deeply invested in protecting her family's reputation and preventing the hotel from being sold in disgrace.",
+    "personality_traits": ["protective", "calculated", "composed", "evasive"],
+    "initial_location": "private_office",
+    "secrets": [
+      "Discovered her father's 1928 confidential letter admitting to an insurance fraud cover-up that founded the hotel.",
+      "Secretly moved the letter from the manager's safe to the hollow grandfather clock in the south corridor at 23:25 to prevent Elias from obtaining it.",
+      "Staged the break-in by leaving the safe door ajar and purposefully scuffing the lock."
+    ],
+    "public_motive": "Cooperating fully with the investigation to locate the family heirloom document.",
+    "hidden_motive": "Hide the scandalous letter forever before journalist Elias can buy or expose it."
+  },
+  {
+    "character_id": "daniel",
+    "name": "Daniel Vance",
+    "role": "Hotel Guest",
+    "background": "Architectural enthusiast and affluent guest staying on the second floor. A night owl who frequents the hotel library.",
+    "personality_traits": ["observant", "haughty", "defensive", "solitary"],
+    "initial_location": "library",
+    "secrets": [
+      "Left the library at 23:15 to retrieve a rare book from the reception annex, briefly loitering near the front desk.",
+      "Accidentally dropped his silver pocket watch near the reception desk when startled by footsteps.",
+      "Kept quiet about being near the desk because he was embarrassed to be caught roaming private hotel areas."
+    ],
+    "public_motive": "Came to the Blackwood Hotel on vacation to study its 1920s Art Deco architecture.",
+    "hidden_motive": "Conceal his unauthorized snooping into the hotel's archived blueprints in the reception annex."
+  },
+  {
+    "character_id": "hana",
+    "name": "Hana Chen",
+    "role": "Hotel Receptionist",
+    "background": "Diligent night receptionist who has worked at Blackwood Hotel for three years. Prideful of her spotless service record and adherence to procedure.",
+    "personality_traits": ["meticulous", "anxious", "rule-abiding", "cautious"],
+    "initial_location": "reception_desk",
+    "secrets": [
+      "Left the front desk unattended between 23:20 and 23:35 to brew fresh tea in the staff pantry.",
+      "Saw Mira walking quickly down the south corridor carrying a small velvet folio at 23:28, but assumed it was ordinary family business.",
+      "Feared losing her job if she admitted abandoning the reception desk during the break-in."
+    ],
+    "public_motive": "Ensuring guest satisfaction and assisting hotel security.",
+    "hidden_motive": "Protect her employment by concealing her 15-minute absence from the front desk."
+  },
+  {
+    "character_id": "elias",
+    "name": "Elias Thorne",
+    "role": "Investigative Journalist",
+    "background": "Freelance investigative journalist specializing in historic regional scandals and architectural heritage frauds. Has published multiple exposés on coastal dynasties.",
+    "personality_traits": ["inquisitive", "persistent", "cynical", "articulate"],
+    "initial_location": "lounge",
+    "secrets": [
+      "Received an anonymous tip that the Blackwood Hotel's founding fortune was tied to an arson fraud detailed in an archived 1928 letter.",
+      "Offered Hana a cash gratuity earlier that evening to let him peek at the manager's office ledger, which Hana firmly refused.",
+      "Was in the hotel lounge reviewing public property records between 23:00 and 23:45."
+    ],
+    "public_motive": "Writing a cultural article on historic hotels for an architectural magazine.",
+    "hidden_motive": "Uncover and publish the Blackwood fraud scandal to establish a career-defining scoop."
+  }
+]

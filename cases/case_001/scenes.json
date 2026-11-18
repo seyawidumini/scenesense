@@ -1,0 +1,117 @@
+[
+  {
+    "scene_id": "scene_01",
+    "title": "The Morning Alarm",
+    "location": "reception_desk",
+    "in_world_time": "23:55",
+    "presentation_order": 1,
+    "participants": ["mira", "hana"],
+    "narrative_description": "At 23:55, Hana Chen returns to her post and discovers the manager's office door unlocked and the wall safe open. Mira arrives moments later, crying foul over the missing family letter and demanding the police be withheld until an internal search is conducted.",
+    "associated_event_ids": ["evt_08"],
+    "available_evidence_ids": ["ev_safe_status", "ev_reception_log"],
+    "knowledge_changes": [
+      "Player learns the 1928 letter has gone missing from the manager's safe.",
+      "Hana officially reports the safe was found open at 23:55."
+    ]
+  },
+  {
+    "scene_id": "scene_02",
+    "title": "The Reception Desk & The Dropped Watch",
+    "location": "reception_desk",
+    "in_world_time": "00:05",
+    "presentation_order": 2,
+    "participants": ["hana"],
+    "narrative_description": "Investigating the reception area, the player inspects the floor behind the registry counter and finds a scratched silver pocket watch bearing the monogram 'D.V.', alongside the desk visitor logbook.",
+    "associated_event_ids": ["evt_04"],
+    "available_evidence_ids": ["ev_silver_watch", "ev_reception_log"],
+    "knowledge_changes": [
+      "Player discovers Daniel Vance was near the reception counter despite claiming he stayed in the library all night."
+    ]
+  },
+  {
+    "scene_id": "scene_03",
+    "title": "Interviewing Daniel in the Library",
+    "location": "library",
+    "in_world_time": "00:15",
+    "presentation_order": 3,
+    "participants": ["daniel"],
+    "narrative_description": "Daniel Vance sits surrounded by heavy architectural folios. When questioned, he claims he never left the library reading table between 22:30 and midnight. When confronted with his watch, his composure slips.",
+    "associated_event_ids": ["evt_02", "evt_04"],
+    "available_evidence_ids": ["ev_daniel_alibi", "ev_library_borrow_slip"],
+    "knowledge_changes": [
+      "Daniel admits he went to fetch an annex book but insists the manager's office was locked when he walked past."
+    ]
+  },
+  {
+    "scene_id": "scene_04",
+    "title": "The Lounge Inquiries with Elias",
+    "location": "lounge",
+    "in_world_time": "00:25",
+    "presentation_order": 4,
+    "participants": ["elias"],
+    "narrative_description": "Elias Thorne sits in the lounge sipping whiskey, notebooks open. He openly admits he knows about the 1928 letter and was investigating the Blackwood hotel's founding history, but claims he never stepped near the manager's office.",
+    "associated_event_ids": ["evt_01", "evt_03"],
+    "available_evidence_ids": ["ev_elias_notes", "ev_bribe_attempt_record"],
+    "knowledge_changes": [
+      "Elias reveals the letter contains evidence of 1928 arson fraud.",
+      "Player discovers Elias attempted to bribe receptionist Hana earlier at 21:30."
+    ]
+  },
+  {
+    "scene_id": "scene_05",
+    "title": "Inspection of the Manager's Office",
+    "location": "private_office",
+    "in_world_time": "00:40",
+    "presentation_order": 5,
+    "participants": ["mira"],
+    "narrative_description": "A close forensic inspection of the wall safe in the manager's office reveals curious details: the safe was opened using the correct 4-digit master dial code without mechanical forced entry, but the outer handle has deliberate scratches mimicking tool marks.",
+    "associated_event_ids": ["evt_05", "evt_08"],
+    "available_evidence_ids": ["ev_safe_status", "ev_safe_combination_record", "ev_scratch_marks"],
+    "knowledge_changes": [
+      "The safe was opened with legitimate combination known only to Arthur and Mira Blackwood.",
+      "The tool scratches were applied after the safe was already unlocked."
+    ]
+  },
+  {
+    "scene_id": "scene_06",
+    "title": "The South Corridor & The Grandfather Clock",
+    "location": "south_corridor",
+    "in_world_time": "00:55",
+    "presentation_order": 6,
+    "participants": ["hana", "mira"],
+    "narrative_description": "Checking the carpet along the south corridor, faint blue velvet fibers matching Mira's personal folio are discovered caught in the pendulum casing of the antique grandfather clock.",
+    "associated_event_ids": ["evt_06", "evt_07"],
+    "available_evidence_ids": ["ev_velvet_fiber", "ev_letter_hidden_location"],
+    "knowledge_changes": [
+      "The letter was moved through the south corridor inside a velvet folio and hidden in the clock casing."
+    ]
+  },
+  {
+    "scene_id": "scene_07",
+    "title": "Hana's Formal Statement",
+    "location": "reception_desk",
+    "in_world_time": "01:10",
+    "presentation_order": 7,
+    "participants": ["hana"],
+    "narrative_description": "Confronted with the tea logbook from the pantry, Hana finally breaks her silence and confesses that while stepping back from the pantry at 23:28, she saw Mira slipping out of the office corridor carrying her blue velvet folio toward the clock.",
+    "associated_event_ids": ["evt_07"],
+    "available_evidence_ids": ["ev_hana_true_statement", "ev_pantry_tea_receipt"],
+    "knowledge_changes": [
+      "Hana confirms visual sighting of Mira holding the folio at 23:28."
+    ]
+  },
+  {
+    "scene_id": "scene_08",
+    "title": "The Final Confrontation",
+    "location": "private_office",
+    "in_world_time": "01:25",
+    "presentation_order": 8,
+    "participants": ["mira", "daniel", "hana", "elias"],
+    "narrative_description": "All four individuals are gathered in the manager's office. With the combination records, staged scratch marks, velvet fibers from the clock, and Hana's witness testimony aligned, the complete chain of events is presented to Mira.",
+    "associated_event_ids": ["evt_05", "evt_06", "evt_07", "evt_08"],
+    "available_evidence_ids": ["ev_letter_hidden_location"],
+    "knowledge_changes": [
+      "Case ready for formal accusation and solution verification."
+    ]
+  }
+]

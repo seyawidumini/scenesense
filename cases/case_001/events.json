@@ -1,0 +1,146 @@
+[
+  {
+    "event_id": "evt_01",
+    "chronological_order": 1,
+    "in_world_time": "21:30",
+    "location": "reception_desk",
+    "primary_character_id": "elias",
+    "witness_character_ids": ["hana"],
+    "action": "Elias approaches receptionist Hana and attempts to bribe her with 200 dollars to inspect the office manager's archive keys. Hana firmly declines.",
+    "object_state_changes": [],
+    "associated_evidence_ids": ["ev_bribe_attempt_record"],
+    "known_by_character_ids": ["elias", "hana"],
+    "is_secret": true,
+    "notes": "Establishes Elias's motive and suspicion, while confirming Hana's integrity and awareness of his interest."
+  },
+  {
+    "event_id": "evt_02",
+    "chronological_order": 2,
+    "in_world_time": "22:00",
+    "location": "library",
+    "primary_character_id": "daniel",
+    "witness_character_ids": [],
+    "action": "Daniel enters the library and begins studying hotel architectural plans, recording notes in a sketch pad.",
+    "object_state_changes": [],
+    "associated_evidence_ids": ["ev_daniel_alibi", "ev_library_borrow_slip"],
+    "known_by_character_ids": ["daniel"],
+    "is_secret": false,
+    "notes": "Establishes Daniel's presence in the hotel library."
+  },
+  {
+    "event_id": "evt_03",
+    "chronological_order": 3,
+    "in_world_time": "22:45",
+    "location": "lounge",
+    "primary_character_id": "elias",
+    "witness_character_ids": [],
+    "action": "Elias retreats to the hotel lounge, orders a drink, and organizes his investigative clippings on historical Blackwood hotel property records.",
+    "object_state_changes": [],
+    "associated_evidence_ids": ["ev_elias_notes"],
+    "known_by_character_ids": ["elias"],
+    "is_secret": false,
+    "notes": "Provides Elias with an alibi during the late evening hours."
+  },
+  {
+    "event_id": "evt_04",
+    "chronological_order": 4,
+    "in_world_time": "23:15",
+    "location": "reception_desk",
+    "primary_character_id": "daniel",
+    "witness_character_ids": [],
+    "action": "Daniel steps out of the library into the reception annex to find an archived volume. Startled by distant voices, he accidentally drops his engraved silver pocket watch behind the counter without realizing it.",
+    "object_state_changes": [
+      {
+        "object_id": "obj_silver_watch",
+        "state_from": "carried_by_daniel",
+        "state_to": "dropped_on_floor",
+        "location_from": "library",
+        "location_to": "reception_desk"
+      }
+    ],
+    "associated_evidence_ids": ["ev_silver_watch"],
+    "known_by_character_ids": ["daniel"],
+    "is_secret": false,
+    "notes": "Red herring placing Daniel at the crime scene shortly before the theft."
+  },
+  {
+    "event_id": "evt_05",
+    "chronological_order": 5,
+    "in_world_time": "23:22",
+    "location": "private_office",
+    "primary_character_id": "mira",
+    "witness_character_ids": [],
+    "action": "Mira enters the manager's office using her private key, dials the authorized combination to open the wall safe, removes the 1928 confidential letter, and places it inside her blue velvet folio.",
+    "object_state_changes": [
+      {
+        "object_id": "obj_confidential_letter",
+        "state_from": "locked_in_safe",
+        "state_to": "in_velvet_folio",
+        "location_from": "private_office_safe",
+        "location_to": "private_office"
+      }
+    ],
+    "associated_evidence_ids": ["ev_safe_status", "ev_safe_combination_record"],
+    "known_by_character_ids": ["mira"],
+    "is_secret": true,
+    "notes": "The primary act of letter removal by the true culprit."
+  },
+  {
+    "event_id": "evt_06",
+    "chronological_order": 6,
+    "in_world_time": "23:25",
+    "location": "private_office",
+    "primary_character_id": "mira",
+    "witness_character_ids": [],
+    "action": "To stage a burglary and deflect suspicion from herself, Mira takes a brass letter opener from the desk and deliberately scores scratch marks across the safe's dial and lock plate, leaving the safe door ajar.",
+    "object_state_changes": [
+      {
+        "object_id": "obj_wall_safe",
+        "state_from": "closed_secure",
+        "state_to": "staged_forced_open",
+        "location_from": "private_office",
+        "location_to": "private_office"
+      }
+    ],
+    "associated_evidence_ids": ["ev_scratch_marks"],
+    "known_by_character_ids": ["mira"],
+    "is_secret": true,
+    "notes": "Staged forced entry designed to mislead investigators."
+  },
+  {
+    "event_id": "evt_07",
+    "chronological_order": 7,
+    "in_world_time": "23:28",
+    "location": "south_corridor",
+    "primary_character_id": "mira",
+    "witness_character_ids": ["hana"],
+    "action": "Mira carries the velvet folio down the south corridor and conceals the letter inside the lower pendulum compartment of the antique grandfather clock, inadvertently leaving a few blue fibers caught on the clock hinge. Hana, returning from the pantry, catches a brief glimpse of Mira.",
+    "object_state_changes": [
+      {
+        "object_id": "obj_confidential_letter",
+        "state_from": "in_velvet_folio",
+        "state_to": "hidden_in_clock",
+        "location_from": "private_office",
+        "location_to": "south_corridor_clock"
+      }
+    ],
+    "associated_evidence_ids": ["ev_velvet_fiber", "ev_hana_true_statement", "ev_letter_hidden_location"],
+    "known_by_character_ids": ["mira", "hana"],
+    "is_secret": true,
+    "notes": "Critical linking event witnessed partially by Hana."
+  },
+  {
+    "event_id": "evt_08",
+    "chronological_order": 8,
+    "in_world_time": "23:50",
+    "location": "reception_desk",
+    "primary_character_id": "hana",
+    "witness_character_ids": ["mira"],
+    "action": "Hana notices the manager's office door open during routine floor rounds. Finding the safe open and papers disarrayed, she sounds the internal alarm to Mira.",
+    "object_state_changes": [],
+    "associated_evidence_ids": ["ev_reception_log", "ev_safe_status"],
+    "known_by_character_ids": ["hana", "mira"],
+    "is_secret": false,
+    "notes": "Discovery of the staged crime scene."
+  }
+]

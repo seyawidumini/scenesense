@@ -8,7 +8,12 @@ SceneSense investigates whether enforcing character knowledge boundaries at the 
 **Core Principle**: The LLM is a voice, not the brain. Authored claims and world truth live in JSON and SQLite; the engine decides what may be disclosed; the LLM only phrases it.
 
 ## Status
-**Milestone 0: Skeleton, Tooling, and Memory Baseline Complete**
+**Milestone 1: Mystery World Design and Validation (Case 001) Complete**
+
+- Authoritative world truth, characters, timeline, scenes, evidence, and solution for Case 001 ("The Midnight Letter").
+- Pydantic schema validation and deterministic `CaseValidator`.
+- `KnowledgeBoundaryService` enforcing data-layer knowledge isolation and player evidence unlocking.
+- Complete pytest suite covering 18 positive and negative test cases.
 
 ## Setup & Running Tests (Windows PowerShell)
 

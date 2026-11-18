@@ -1,0 +1,60 @@
+{
+  "case_id": "case_001",
+  "responsible_character_id": "mira",
+  "motive": "To protect her family's name and prevent financial collapse, Mira moved the incriminating 1928 arson confession letter out of the hotel safe to an obscure grandfather clock, staging a break-in so journalist Elias Thorne could never acquire or publish it.",
+  "narrative_explanation": "When journalist Elias Thorne arrived sniffing around the 1928 arson scandal, Mira recognized the imminent threat. Only Arthur and Mira held the updated safe combination. At 23:22, Mira used her combination to open the safe cleanly and transfer the letter into her personal blue velvet folio. At 23:25, she staged scratch marks across the dial with a brass opener to make it look like a botched burglary. At 23:28, she walked down the south corridor and slipped the letter into the pendulum case of the grandfather clock, shedding blue velvet fibers on the latch. Hana Chen, returning from brewing tea in the pantry, glimpsed Mira in the corridor. Daniel Vance's dropped watch and Elias's earlier bribe attempt were genuine red herrings that initially diverted suspicion.",
+  "staged_details": [
+    "Deliberate brass tool scratch marks gouged over the unlocked safe door to simulate external burglary.",
+    "Leaving the office safe door ajar to invite prompt discovery and panic.",
+    "Attempting to steer attention toward Daniel's presence at the front counter."
+  ],
+  "evidence_chain": [
+    {
+      "step_number": 1,
+      "evidence_id": "ev_safe_combination_record",
+      "proves_fact": "The safe was opened without forced entry using the legitimate combination held exclusively by Arthur and Mira Blackwood.",
+      "refutes_claim_or_alibi": "Refutes the claim that an external intruder picked or cracked the combination."
+    },
+    {
+      "step_number": 2,
+      "evidence_id": "ev_scratch_marks",
+      "proves_fact": "The tool scratch marks were applied while the safe was already unlocked and open, confirming the break-in was staged from within.",
+      "refutes_claim_or_alibi": "Refutes the claim of a forced external break-in."
+    },
+    {
+      "step_number": 3,
+      "evidence_id": "ev_hana_true_statement",
+      "proves_fact": "Mira was seen by Hana in the south corridor at 23:28 carrying her blue velvet folio during the crucial window.",
+      "refutes_claim_or_alibi": "Refutes Mira's alibi that she remained in her second-floor bedroom from 23:00 until 23:55."
+    },
+    {
+      "step_number": 4,
+      "evidence_id": "ev_velvet_fiber",
+      "proves_fact": "Midnight-blue fibers matching Mira's personal folio were found snagged in the clock latch where the letter was concealed.",
+      "refutes_claim_or_alibi": "Refutes the assertion that Mira never touched the clock or carried the document."
+    },
+    {
+      "step_number": 5,
+      "evidence_id": "ev_letter_hidden_location",
+      "proves_fact": "The stolen 1928 letter is physically recovered from the clock, proving the letter never left the hotel.",
+      "refutes_claim_or_alibi": "Refutes the scenario that a guest or thief fled into the night with the letter."
+    }
+  ],
+  "red_herrings_resolved": [
+    {
+      "suspect": "daniel",
+      "suspicious_element": "Silver pocket watch dropped behind reception desk at 23:15.",
+      "resolution": "Daniel was innocently retrieving an architectural gazette from the reception annex cabinet, proven by library call slips and sketchbooks."
+    },
+    {
+      "suspect": "elias",
+      "suspicious_element": "Attempted to bribe Hana with $200 at 21:30 to inspect manager's archive keys.",
+      "resolution": "Elias sought the letter for an exposé, but spent 22:45 to midnight in the hotel lounge reviewing public records without entering the office."
+    },
+    {
+      "suspect": "hana",
+      "suspicious_element": "Concealed her absence from the reception desk during the break-in window.",
+      "resolution": "Hana stepped away innocently to boil tea in the staff pantry between 23:20 and 23:35 and feared being reprimanded for neglecting desk procedures."
+    }
+  ]
+}
