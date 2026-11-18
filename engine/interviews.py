@@ -100,7 +100,7 @@ class MockCharacterInterviewService:
 
         # 2. Daniel Vance
         if character_id == "daniel":
-            if any(w in q_lower for w in ["watch", "pocket watch", "monogram", "reception"]):
+            if any(w in q_lower for w in ["watch", "pocket watch", "monogram"]):
                 if "ev_silver_watch" in discovered_evidence_ids:
                     return (
                         "Daniel stiffens and touches his empty vest pocket. 'My watch... I confess, I did walk to the reception annex "
@@ -109,7 +109,10 @@ class MockCharacterInterviewService:
                     )
                 return "Daniel adjusts his spectacles. 'I am studying the hotel's 1920s moldings. My movements are purely academic.'"
 
-            if any(w in q_lower for w in ["library", "where were you", "alibi"]):
+            if any(w in q_lower for w in ["reception", "desk"]):
+                return "Daniel adjusts his spectacles. 'I am studying the hotel's 1920s moldings. My movements are purely academic.'"
+
+            if any(w in q_lower for w in ["library", "where were you", "alibi", "reading", "blueprints"]):
                 return "I spent the evening at the reading table in the library consulting historical blueprints."
 
             return f"Daniel Vance ({proj.role}): 'This hotel's geometry is fascinating, though I find late-night disturbances rather uncivilized.'"
@@ -125,31 +128,31 @@ class MockCharacterInterviewService:
                     )
                 return "I was on duty at the front desk all evening, monitoring guest entries and arrivals."
 
-            if any(w in q_lower for w in ["bribe", "elias", "money"]):
+            if any(w in q_lower for w in ["bribe", "elias", "money", "cash", "21:30"]):
                 return "Mr. Thorne approached me at 21:30 offering cash for the archive keys. I immediately refused him and logged the incident."
 
-            if any(w in q_lower for w in ["corridor", "mira", "folio", "sighting"]):
-                if "ev_hana_true_statement" in discovered_evidence_ids:
-                    return "As I stated, I saw Miss Mira heading toward the south corridor with the folio at 23:28."
+            if any(w in q_lower for w in ["corridor", "mira", "folio", "sighting", "alarm", "when did you"]):
+                if "ev_hana_true_statement" in discovered_evidence_ids or "ev_pantry_tea_receipt" in discovered_evidence_ids:
+                    return "As I stated, I saw Miss Mira heading toward the south corridor with the folio at 23:28, and later found the safe open."
                 return "The corridor was quiet when I checked, aside from normal ambient hotel sounds."
 
             return f"Hana Chen ({proj.role}): 'I am cooperating fully with the inquiry. Please inspect the desk log for official entries.'"
 
         # 4. Elias Thorne
         if character_id == "elias":
-            if any(w in q_lower for w in ["bribe", "cash", "hana", "key"]):
+            if any(w in q_lower for w in ["bribe", "cash", "hana", "key", "21:30"]):
                 return (
                     "Elias smirks wryly. 'Guilty of overzealous journalism, detective. I offered the desk clerk a tip to see the archive. "
                     "She refused like a saint. But check the lounge bar receipts—I was seated there with my notebook from 22:45 onwards.'"
                 )
 
-            if any(w in q_lower for w in ["letter", "arson", "1928", "scandal"]):
+            if any(w in q_lower for w in ["letter", "arson", "1928", "scandal", "investigating", "why are you"]):
                 return (
                     "Elias leans forward. 'That 1928 letter isn't just a family keepsake. It details an arson payout that saved the Blackwood estate. "
                     "Someone inside this building had a desperate motive to keep that letter from seeing the light of day.'"
                 )
 
-            if any(w in q_lower for w in ["alibi", "where were you"]):
+            if any(w in q_lower for w in ["alibi", "where were you", "lounge", "23:00"]):
                 return "I was in the lounge reviewing municipal property records. The bartender can confirm I never left my seat."
 
             return f"Elias Thorne ({proj.role}): 'Keep digging, detective. The truth about this hotel is far darker than a simple missing letter.'"

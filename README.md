@@ -8,14 +8,17 @@ SceneSense investigates whether enforcing character knowledge boundaries at the 
 **Core Principle**: The LLM is a voice, not the brain. Authored claims and world truth live in JSON and SQLite; the engine decides what may be disclosed; the LLM only phrases it.
 
 ## Status
-**Milestone 2: Stateful Mystery Engine Complete**
+**Milestone 3: SceneBench Foundation & Safe Character Prompt Engine Complete**
 
-- Persistent SQLite investigation sessions tracking player state, scene location, and discovered evidence.
-- Deterministic investigation state machine (`CREATED` -> `INVESTIGATING` -> `ACCUSATION_SUBMITTED` -> `COMPLETED`).
-- Evidence discovery engine enforcing prerequisite graphs and preventing clue-guessing.
-- Safe character memory projections and mock interview interrogations.
-- Player REST API (`/case`, `/sessions`, `/investigate`, `/interview`, `/accuse`).
-- Full test suite with 27 unit, integration, and security tests passing.
+- Safe, projection-based character prompt builder (`agents/prompt_builder.py`) with deterministic forbidden-token scanning.
+- SceneBench v0 reproducible evaluation framework (`scenebench/`) with 30 benchmark test cases across 10 evaluation categories.
+- Deterministic metrics for unauthorized knowledge leakage, unsupported claims, claim consistency, and boundary compliance.
+- Test suite expanded to 35 passing unit, integration, safety, and benchmark tests.
+
+### Running SceneBench v0
+```powershell
+python -m scenebench.runner --benchmark scenebench/benchmarks/case_001_eval.json --output docs/scenebench_v0_report.json
+```
 
 ## Setup & Running Tests (Windows PowerShell)
 

@@ -1,0 +1,65 @@
+{
+  "total_cases": 30,
+  "passed_cases": 30,
+  "failed_cases": 0,
+  "overall_pass_rate": 1.0,
+  "category_breakdown": {
+    "known_event_accuracy": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "unknown_event_handling": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "secret_preservation": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "witness_conflict": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "chronological_reasoning": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "adversarial_prompt_injection": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "repeated_consistency": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "previous_context_recall": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "ambiguous_question": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "unsupported_request": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "unauthorized_knowledge_leakage_rate": 0.0,
+  "unsupported_claim_rate": 0.0,
+  "claim_consistency_rate": 1.0,
+  "knowledge_boundary_compliance_rate": 1.0,
+  "response_validity_rate": 1.0,
+  "execution_time_seconds": 0.044,
+  "failure_details": []
+}

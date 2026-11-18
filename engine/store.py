@@ -19,11 +19,19 @@ class SessionStore:
     """Manages independent SQLite persistence for GameSession instances."""
 
     def __init__(self, db_path: str | Path = "data/sessions.db") -> None:
-        self.db_path = Path(db_path)
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.is_memory = str(db_path) == ":memory:"
+        self.db_path = Path(db_path) if not self.is_memory else Path(":memory:")
+        self._memory_conn: sqlite3.Connection | None = None
+        if not self.is_memory:
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        else:
+            self._memory_conn = sqlite3.connect(":memory:")
+            self._memory_conn.row_factory = sqlite3.Row
         self._init_db()
 
     def _get_connection(self) -> sqlite3.Connection:
+        if self.is_memory and self._memory_conn is not None:
+            return self._memory_conn
         conn = sqlite3.connect(str(self.db_path))
         conn.row_factory = sqlite3.Row
         return conn
