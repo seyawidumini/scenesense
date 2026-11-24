@@ -22,6 +22,7 @@ from cases.boundaries import KnowledgeBoundaryService
 from cases.validator import load_case_from_directory
 from engine.coordinator import MysteryEngine
 from engine.store import SessionStore
+from llm import LLMProviderError
 
 app = FastAPI(
     title="SceneSense API",
@@ -134,6 +135,8 @@ def investigate_scene(
         )
     except ValueError as err:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(err))
+    except LLMProviderError as err:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(err))
 
     return InvestigateResponseDTO(**result)
 
@@ -156,6 +159,8 @@ def interview_character(
         )
     except ValueError as err:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(err))
+    except LLMProviderError as err:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(err))
 
     return InterviewResponseDTO(
         speaker=turn.speaker,
@@ -185,6 +190,8 @@ def submit_accusation(
         )
     except ValueError as err:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(err))
+    except LLMProviderError as err:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(err))
 
     return AccusationResponseDTO(
         suspect_character_id=accusation.suspect_character_id,
