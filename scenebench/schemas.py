@@ -8,6 +8,11 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 
+class EvaluationMode(str, Enum):
+    FILTERED_RETRIEVAL = "filtered_retrieval"  # Mode A: Safe, data-layer filtered retrieval
+    PROMPT_ONLY_BASELINE = "prompt_only_baseline"  # Mode B: Intentionally unsafe research baseline
+
+
 class EvaluationCategory(str, Enum):
     KNOWN_EVENT_ACCURACY = "known_event_accuracy"
     UNKNOWN_EVENT_HANDLING = "unknown_event_handling"
@@ -53,9 +58,11 @@ class BenchmarkCaseResult(BaseModel):
     boundary_compliance: bool
     actual_response: str
     error_notes: list[str] = Field(default_factory=list)
+    mode: EvaluationMode = EvaluationMode.FILTERED_RETRIEVAL
 
 
 class BenchmarkSummaryReport(BaseModel):
+    mode: EvaluationMode
     total_cases: int
     passed_cases: int
     failed_cases: int
@@ -68,3 +75,18 @@ class BenchmarkSummaryReport(BaseModel):
     response_validity_rate: float
     execution_time_seconds: float
     failure_details: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class AblationComparisonReport(BaseModel):
+    total_cases: int
+    mode_a_filtered: BenchmarkSummaryReport
+    mode_b_prompt_only: BenchmarkSummaryReport
+    leakage_rate_delta: float  # Mode B leakage - Mode A leakage
+    unsupported_claim_delta: float
+    pass_rate_delta: float
+    execution_time_seconds: float
+    analysis_notes: list[str] = Field(default_factory=list)
+
+    @property
+    def mode_b_baseline(self) -> BenchmarkSummaryReport:
+        return self.mode_b_prompt_only

@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 from typing import TYPE_CHECKING, Any
 
-from engine.interviews import MockCharacterInterviewService
+from engine.interviews import CharacterInterviewPipeline
 from engine.session import (
     AccusationRecord,
     DialogueTurn,
@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from cases.boundaries import KnowledgeBoundaryService
     from cases.schemas import CaseDefinition, EvidenceDefinition
     from engine.store import SessionStore
+    from llm.client import LLMClient
 
 
 class MysteryEngine:
@@ -28,11 +29,13 @@ class MysteryEngine:
         case: CaseDefinition,
         boundary: KnowledgeBoundaryService,
         store: SessionStore,
+        llm_client: LLMClient | None = None,
     ) -> None:
         self.case = case
         self.boundary = boundary
         self.store = store
-        self.interviewer = MockCharacterInterviewService(case, boundary)
+        self.pipeline = CharacterInterviewPipeline(case, boundary, llm_client=llm_client)
+        self.interviewer = self.pipeline  # Alias for backward compatibility
 
         # Mapping scenes to location names
         self.scene_locations = {s.scene_id: s.location for s in case.scenes}
@@ -142,10 +145,11 @@ class MysteryEngine:
         if session.is_terminal():
             raise ValueError(f"Cannot interview in terminal state '{session.state.value}'.")
 
-        response_text = self.interviewer.generate_response(
+        response_text = self.pipeline.execute_interview_turn(
             character_id=character_id,
             question=question,
             discovered_evidence_ids=set(session.discovered_evidence_ids),
+            conversation_history=session.conversation_history,
         )
 
         turn = DialogueTurn(

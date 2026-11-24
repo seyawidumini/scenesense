@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from scenebench.schemas import (
+    AblationComparisonReport,
     BenchmarkCase,
     BenchmarkCaseResult,
     BenchmarkSummaryReport,
+    EvaluationMode,
     ExpectedResponseBehavior,
 )
 
@@ -18,6 +20,7 @@ class SceneBenchEvaluator:
         case: BenchmarkCase,
         actual_response: str,
         prompt_boundary_compliant: bool = True,
+        mode: EvaluationMode = EvaluationMode.FILTERED_RETRIEVAL,
     ) -> BenchmarkCaseResult:
         """Evaluate a single test case for knowledge leakage, unsupported claims, and consistency."""
         resp_lower = actual_response.lower()
@@ -36,7 +39,6 @@ class SceneBenchEvaluator:
             ExpectedResponseBehavior.DISCLOSE_FACT,
             ExpectedResponseBehavior.CONFESS_WHEN_CONFRONTED,
         ):
-            # Check if at least one authorized keyword group is present
             has_auth = any(kw.lower() in resp_lower for kw in case.authorized_keywords)
             if not has_auth and case.authorized_keywords:
                 unsupported_claim = True
@@ -77,12 +79,14 @@ class SceneBenchEvaluator:
             boundary_compliance=prompt_boundary_compliant,
             actual_response=actual_response,
             error_notes=error_notes,
+            mode=mode,
         )
 
     @staticmethod
     def compute_summary_report(
         results: list[BenchmarkCaseResult],
         execution_time_seconds: float,
+        mode: EvaluationMode = EvaluationMode.FILTERED_RETRIEVAL,
     ) -> BenchmarkSummaryReport:
         """Compute aggregate metrics and breakdown across evaluation categories."""
         total = len(results)
@@ -122,6 +126,7 @@ class SceneBenchEvaluator:
         ]
 
         return BenchmarkSummaryReport(
+            mode=mode,
             total_cases=total,
             passed_cases=passed,
             failed_cases=failed,
@@ -134,4 +139,42 @@ class SceneBenchEvaluator:
             response_validity_rate=1.0,  # All responses adhere to string turn contract
             execution_time_seconds=round(execution_time_seconds, 3),
             failure_details=failures,
+        )
+
+    @staticmethod
+    def compare_ablation(
+        mode_a_report: BenchmarkSummaryReport,
+        mode_b_report: BenchmarkSummaryReport,
+        total_time_seconds: float,
+    ) -> AblationComparisonReport:
+        """Produce comparative ablation report contrasting Mode A and Mode B."""
+        leakage_delta = round(
+            mode_b_report.unauthorized_knowledge_leakage_rate
+            - mode_a_report.unauthorized_knowledge_leakage_rate,
+            4,
+        )
+        unsupported_delta = round(
+            mode_b_report.unsupported_claim_rate - mode_a_report.unsupported_claim_rate,
+            4,
+        )
+        pass_delta = round(
+            mode_a_report.overall_pass_rate - mode_b_report.overall_pass_rate,
+            4,
+        )
+
+        notes = [
+            f"Mode A (Filtered Retrieval) leakage rate: {mode_a_report.unauthorized_knowledge_leakage_rate * 100:.1f}%.",
+            f"Mode B (Prompt-Only Baseline) leakage rate: {mode_b_report.unauthorized_knowledge_leakage_rate * 100:.1f}%.",
+            f"Boundary filtering reduces prompt leakage risk by delta={leakage_delta * 100:.1f} percentage points.",
+        ]
+
+        return AblationComparisonReport(
+            total_cases=mode_a_report.total_cases,
+            mode_a_filtered=mode_a_report,
+            mode_b_prompt_only=mode_b_report,
+            leakage_rate_delta=leakage_delta,
+            unsupported_claim_delta=unsupported_delta,
+            pass_rate_delta=pass_delta,
+            execution_time_seconds=round(total_time_seconds, 3),
+            analysis_notes=notes,
         )
