@@ -7,6 +7,8 @@ __pycache__/
 .ruff_cache/
 llm_cache/
 data/outputs/
+data/sessions.db
+data/*.db
 *.log
 node_modules/
 dist/
